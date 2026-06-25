@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: crypto-analyzer
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/crypto_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+# Настройки API
+api:
+  binance:
+    base-url: https://api.binance.com
+    weight-limit: 6000
+  coingecko:
+    base-url: https://api.coingecko.com/api/v3
+    api-key: ${COINGECKO_API_KEY:}
+    requests-per-minute: 30
+    monthly-limit: 10000
+
+# Настройки планировщика (каждые 15 минут)
+scheduler:
+  cron: "0 0/15 * * * *"
+
+# Период для отчёта (дней)
+report:
+  days-back: 7
+
+# Интервал быстрого обновления (секунды)
+update:
+  cooldown-seconds: 60
+
+# Глубина исторических данных для прогнозов (дней)
+forecast:
+  history-days: 7
